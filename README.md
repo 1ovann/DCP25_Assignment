@@ -22,6 +22,7 @@ A desktop application for managing ABC music notation files. Uses a simple Tkint
 - **SQLite database** - Stores all tunes
 - **Pandas analysis** - Fast searching and filtering
 - **Statistics** - View tune type distribution and popular keys
+- **Export to CSV** - Save filtered data to spreadsheet
 - **Simple GUI** - Easy to use interface
 
 ### Search & Filter
@@ -34,6 +35,11 @@ A desktop application for managing ABC music notation files. Uses a simple Tkint
 - View tune type statistics (how many jigs, reels, etc.)
 - See most common key signatures (top 10)
 - Compare musical preferences between collections
+
+### Export
+- Export all tunes to CSV file
+- Preserves UTF-8 encoding for Bulgarian characters
+- Can open in Excel or other spreadsheet software
 
 ---
 
@@ -70,7 +76,7 @@ CREATE TABLE tunes (
 Drops and recreates table on each load to avoid duplicates.
 
 ### 3. Analysis (analysis.py)
-Uses pandas for filtering and statistics:
+Uses pandas for filtering, statistics, and export:
 
 **Filtering:**
 - Load: `pd.read_sql('SELECT * FROM tunes', conn)`
@@ -80,6 +86,9 @@ Uses pandas for filtering and statistics:
 **Analytics:**
 - Tune types: `df['tune_type'].value_counts()`
 - Top keys: `df['key_signature'].value_counts().head(10)`
+
+**Export:**
+- CSV export: `df.to_csv(filename, encoding='utf-8')`
 
 Pandas is easier than writing multiple SQL queries. The `value_counts()` method automatically groups and counts data.
 
@@ -132,6 +141,10 @@ The app will automatically load all ABC files on startup (takes a few seconds).
    - See total tune count
    - View tune type distribution
    - Check most common keys
+7. **Export CSV**: Save all tunes to spreadsheet file
+   - Opens save dialog to choose location
+   - Creates CSV file with UTF-8 encoding
+   - Can be opened in Excel or Google Sheets
 
 ---
 
@@ -141,7 +154,7 @@ The app will automatically load all ABC files on startup (takes a few seconds).
 
 **Tkinter basics**: I learned how to create GUI with Frame, Label, Entry, Button, Treeview, and Text widgets. The pack() manager was easier than grid() for simple layouts. Used Toplevel for popup windows.
 
-**Pandas filtering and analytics**: Using DataFrames is much simpler than writing SQL WHERE clauses. I can chain operations: load → search → filter → display. The `value_counts()` method makes it easy to analyze data distribution.
+**Pandas filtering and analytics**: Using DataFrames is much simpler than writing SQL WHERE clauses. I can chain operations: load → search → filter → display. The `value_counts()` method makes it easy to analyze data distribution. The `to_csv()` method with `encoding='utf-8'` preserves Bulgarian characters when exporting.
 
 **File parsing**: Reading files line by line and looking for patterns (like `X:` headers) is a useful skill I can use for other text file formats.
 
