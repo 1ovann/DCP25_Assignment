@@ -132,3 +132,19 @@ def get_most_common_keys(df: pd.DataFrame, top_n: int = 10) -> pd.Series:
     """
     # count keys and return top N - shows musical preferences
     return df['key_signature'].value_counts().head(top_n)
+
+
+def export_to_csv(df: pd.DataFrame, filename: str = 'tunes_export.csv') -> str:
+    """
+    Export DataFrame to CSV file.
+
+    Args:
+        df: DataFrame to export
+        filename: Output filename (default: tunes_export.csv)
+
+    Returns:
+        str: Filename of created CSV
+    """
+    # export to csv with utf-8 encoding for Bulgarian characters
+    df.to_csv(filename, index=False, encoding='utf-8')
+    return filename

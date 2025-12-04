@@ -67,3 +67,9 @@ def get_tune_type_stats(df):
 def get_most_common_keys(df, top_n=10):
     # count keys and return top N
     return df['key_signature'].value_counts().head(top_n)
+
+# export dataframe to csv file
+def export_to_csv(df, filename='tunes_export.csv'):
+    # save to csv with utf-8 for cyrillic characters
+    df.to_csv(filename, index=False, encoding='utf-8')
+    return filename

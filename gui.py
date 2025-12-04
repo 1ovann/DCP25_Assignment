@@ -78,6 +78,10 @@ class TunesApp:
         self.stats_btn = tk.Button(filter_frame, text="Statistics", command=self.show_statistics)
         self.stats_btn.grid(row=0, column=6, padx=5)
 
+        # add export csv button
+        self.export_btn = tk.Button(filter_frame, text="Export CSV", command=self.do_export)
+        self.export_btn.grid(row=0, column=7, padx=5)
+
         # results table
         table_frame = tk.Frame(self.root)
         table_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
@@ -233,6 +237,21 @@ class TunesApp:
         # show all tunes again
         self.show_all()
         self.status.config(text="Cleared")
+
+    def do_export(self):
+        """Handle export CSV button click."""
+        from analysis import export_to_csv
+
+        # get current displayed data
+        df = load_tunes_dataframe()
+
+        try:
+            filename = export_to_csv(df)
+            self.status.config(text=f"Exported to {filename}")
+            messagebox.showinfo("Success", f"Exported {len(df)} tunes to {filename}")
+        except Exception as e:
+            self.status.config(text="Export failed")
+            messagebox.showerror("Error", f"Could not export: {e}")
 
     def show_statistics(self):
         """Show statistics popup window."""
